@@ -1,0 +1,26 @@
+Data and text license
+
+The kit's own text and data are licensed under the Creative Commons Attribution
+4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+  - data/arabic.yaml, data/guidance.yaml, data/glossary.yaml (written for this kit)
+  - the workbook and page in kit/, and the files in examples/ and docs/
+  - data/upstream/, copied from otcc-mapping (CC BY 4.0, "otcc-mapping by
+    Abbas Alhamed"): the control summaries and the inferred mappings
+
+Attribution: "otcc-assessment-kit by Abbas Alhamed, CC BY 4.0".
+
+Not covered, and not claimed by this project:
+  - The Operational Technology Cybersecurity Controls (OTCC-1:2022) and the OTCC
+    Methodology and Mapping Annex, their structure and control identifiers,
+    published by the National Cybersecurity Authority (NCA) of the Kingdom of
+    Saudi Arabia. data/upstream/official.yaml transcribes references printed in
+    the annex.
+  - IEC 62443, NIST, NERC CIP, DOE C2M2 and NOG 104 identifiers, which belong to
+    their publishers.
+
+The control summaries in English and Arabic are paraphrases written for this
+project. They are not the official control text. The official Arabic OTCC
+document is the binding text.

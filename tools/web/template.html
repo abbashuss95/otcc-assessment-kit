@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTCC Self-Assessment | التقييم الذاتي لضوابط OTCC</title>
+<meta name="description" content="Offline self-assessment for NCA OTCC-1:2022 with a bilingual gap report. Unofficial.">
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <div class="brand">
+    <strong data-t="appTitle"></strong>
+    <span class="muted small" data-t="unofficial"></span>
+  </div>
+  <button type="button" id="lang" class="ghost"></button>
+</header>
+<nav class="tabs no-print" role="tablist">
+  <button type="button" role="tab" data-tab="setup" data-t="tabSetup"></button>
+  <button type="button" role="tab" data-tab="assess" data-t="tabAssess"></button>
+  <button type="button" role="tab" data-tab="report" data-t="tabReport"></button>
+  <button type="button" role="tab" data-tab="help" data-t="tabHelp"></button>
+</nav>
+<main>
+  <section id="tab-setup" class="tab" role="tabpanel"></section>
+  <section id="tab-assess" class="tab" role="tabpanel"></section>
+  <section id="tab-report" class="tab" role="tabpanel"></section>
+  <section id="tab-help" class="tab" role="tabpanel"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,.xlsx,application/json" hidden>
+<footer class="muted small no-print">otcc-assessment-kit __VERSION__ · <span data-t="footer"></span></footer>
+<script>
+const DATA = /*__DATA__*/null;
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

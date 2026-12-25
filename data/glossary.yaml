@@ -1,0 +1,44 @@
+# Plain-language glossary used in the workbook, the HTML tool and the README.
+terms:
+  - term: OT (Operational Technology)
+    en: "The computers and devices that run physical processes: pumps, valves, turbines, production lines."
+    ar: "التقنيات التشغيلية: الأجهزة والأنظمة التي تشغّل العمليات الفعلية مثل المضخات والصمامات والتوربينات وخطوط الإنتاج."
+  - term: ICS (Industrial Control System)
+    en: "The control part of OT: SCADA, DCS, PLCs, HMIs and safety systems."
+    ar: "أنظمة التحكم الصناعي: الجزء المسؤول عن التحكم مثل SCADA وDCS وPLC وشاشات HMI وأنظمة السلامة."
+  - term: OTCC
+    en: "NCA's Operational Technology Cybersecurity Controls (OTCC-1:2022), mandatory for in-scope Saudi organizations that run OT."
+    ar: "ضوابط الأمن السيبراني للأنظمة التشغيلية الصادرة من الهيئة الوطنية للأمن السيبراني (OTCC-1:2022)."
+  - term: NCA
+    en: "National Cybersecurity Authority of Saudi Arabia, which publishes OTCC and ECC."
+    ar: "الهيئة الوطنية للأمن السيبراني في المملكة العربية السعودية."
+  - term: ECC
+    en: "NCA's Essential Cybersecurity Controls. OTCC adds OT-specific requirements on top of ECC."
+    ar: "الضوابط الأساسية للأمن السيبراني. ضوابط OTCC تضيف متطلبات خاصة بالتقنيات التشغيلية فوقها."
+  - term: Facility level
+    en: "OTCC sorts each OT facility into Level 1, 2 or 3. Level 1 is the most critical and must apply the most controls."
+    ar: "مستوى المنشأة: تُصنّف كل منشأة إلى المستوى 1 أو 2 أو 3. المستوى 1 هو الأعلى حساسية ويطبّق أكثر الضوابط."
+  - term: Main control / Subcontrol
+    en: "A main control (e.g. 2-1-1) can have subcontrols (2-1-1-1, 2-1-1-2...) that spell out what it needs."
+    ar: "الضابط الرئيسي (مثل 2-1-1) قد تكون له ضوابط فرعية (2-1-1-1، 2-1-1-2...) توضّح ما يتطلبه."
+  - term: Gap
+    en: "A control that applies to you but is only partially implemented or not implemented."
+    ar: "الفجوة: ضابط ينطبق عليك لكنه مطبق جزئياً أو غير مطبق."
+  - term: Evidence
+    en: "Proof an auditor can check: an approved document, a record, a screenshot, a report."
+    ar: "الدليل: إثبات يستطيع المدقق التحقق منه مثل وثيقة معتمدة أو سجل أو لقطة شاشة أو تقرير."
+  - term: Compensating control
+    en: "Another measure that reduces the same risk when a control cannot be applied as written."
+    ar: "الضابط التعويضي: إجراء بديل يقلل نفس الخطر عندما يتعذر تطبيق الضابط كما هو."
+  - term: SIS (Safety Instrumented System)
+    en: "The automatic safety system that shuts a process down safely when something goes wrong."
+    ar: "نظام السلامة الآلي الذي يوقف العملية بأمان عند حدوث خلل."
+  - term: DMZ
+    en: "A buffer network between the corporate (IT) network and the OT network."
+    ar: "منطقة عازلة بين الشبكة المؤسسية (تقنية المعلومات) وشبكة التقنيات التشغيلية."
+  - term: IEC 62443
+    en: "The main international standard series for industrial cybersecurity."
+    ar: "سلسلة المعايير الدولية الرئيسية للأمن السيبراني الصناعي."
+  - term: NIST CSF / SP 800-53
+    en: "US cybersecurity frameworks often used alongside OTCC. SP 800-82 applies them to OT."
+    ar: "أطر أمريكية للأمن السيبراني تُستخدم كثيراً مع OTCC، ويطبّقها SP 800-82 على التقنيات التشغيلية."

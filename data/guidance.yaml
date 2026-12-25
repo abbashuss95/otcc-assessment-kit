@@ -1,0 +1,75 @@
+# Example evidence per OTCC subdomain, written for this project.
+# These are typical examples of what an assessor asks to see. They are not an NCA
+# list and not a checklist: one strong piece of evidence can be enough, and an
+# auditor may ask for something else.
+
+evidence:
+  "1-1":
+    en: "Approved OT security policy and procedures (signed, dated, version); last review record"
+    ar: "سياسة وإجراءات أمن التقنيات التشغيلية معتمدة (موقعة ومؤرخة ومرقمة الإصدار)؛ سجل آخر مراجعة"
+  "1-2":
+    en: "RACI matrix for OT security; org chart; job descriptions with OT security duties"
+    ar: "مصفوفة المسؤوليات (RACI) لأمن التقنيات التشغيلية؛ الهيكل التنظيمي؛ أوصاف وظيفية تتضمن مهام الأمن"
+  "1-3":
+    en: "Risk methodology document; latest OT risk assessment; risk register entries; facility level decision; PHA reports"
+    ar: "وثيقة منهجية المخاطر؛ آخر تقييم مخاطر للتقنيات التشغيلية؛ سجل المخاطر؛ قرار تحديد مستوى المنشأة؛ تقارير PHA"
+  "1-4":
+    en: "Project security requirements; FAT/SAT reports with security tests; architecture design review"
+    ar: "متطلبات الأمن في المشاريع؛ تقارير FAT/SAT تتضمن اختبارات أمن؛ مراجعة تصميم المعمارية"
+  "1-5":
+    en: "Management of change (MoC) procedure; sample change tickets with security sign-off; test environment records"
+    ar: "إجراء إدارة التغيير (MoC)؛ عينة طلبات تغيير عليها موافقة الأمن؛ سجلات بيئة الاختبار"
+  "1-6":
+    en: "Annual internal OTCC review report; independent assessment report (within 3 years)"
+    ar: "تقرير المراجعة الداخلية السنوية للضوابط؛ تقرير تقييم طرف مستقل (خلال ثلاث سنوات)"
+  "1-7":
+    en: "Background screening records for OT staff and contractors; HR security procedure"
+    ar: "سجلات التحقق من خلفية موظفي ومقاولي التقنيات التشغيلية؛ إجراء الأمن في الموارد البشرية"
+  "1-8":
+    en: "Awareness material and attendance; OT security training plan and certificates"
+    ar: "مواد التوعية وسجلات الحضور؛ خطة تدريب أمن التقنيات التشغيلية والشهادات"
+  "2-1":
+    en: "OT asset inventory (export or screenshot); asset owners list; criticality ratings; passive discovery tool report"
+    ar: "سجل أصول التقنيات التشغيلية (تصدير أو لقطة شاشة)؛ قائمة ملّاك الأصول؛ تصنيف الحساسية؛ تقرير أداة اكتشاف الأصول"
+  "2-2":
+    en: "Account list per system; default password change records; remote access design with MFA; access review records"
+    ar: "قائمة الحسابات لكل نظام؛ سجلات تغيير كلمات المرور الافتراضية؛ تصميم الوصول عن بعد مع التحقق متعدد العوامل؛ سجلات مراجعة الصلاحيات"
+  "2-3":
+    en: "Antivirus or allowlisting status; hardening checklists; patch records; USB / removable media procedure and kiosk logs"
+    ar: "حالة مضاد الفيروسات أو القوائم البيضاء؛ قوائم تقوية الأنظمة؛ سجلات التحديثات؛ إجراء وسائط التخزين وسجلات محطة الفحص"
+  "2-4":
+    en: "Network architecture diagram with zones and conduits; firewall rule review; DMZ / jump host design; data flow list"
+    ar: "مخطط الشبكة بالمناطق والقنوات؛ مراجعة قواعد الجدار الناري؛ تصميم DMZ والجهاز الوسيط؛ قائمة تدفقات البيانات"
+  "2-5":
+    en: "Mobile device register and approvals; MDM report; encryption status"
+    ar: "سجل الأجهزة المحمولة والموافقات؛ تقرير MDM؛ حالة التشفير"
+  "2-6":
+    en: "Data classification; encryption settings; secure wipe certificates; DLP reports"
+    ar: "تصنيف البيانات؛ إعدادات التشفير؛ شهادات المسح الآمن؛ تقارير منع تسرب البيانات"
+  "2-7":
+    en: "Cryptography standard; list of protocols and key lengths in use"
+    ar: "معيار التشفير؛ قائمة البروتوكولات وأطوال المفاتيح المستخدمة"
+  "2-8":
+    en: "Backup schedule; offline backup proof; last successful restore test"
+    ar: "جدول النسخ الاحتياطي؛ إثبات وجود نسخة غير متصلة؛ آخر اختبار استعادة ناجح"
+  "2-9":
+    en: "Vulnerability assessment reports; remediation tracker; vendor advisories followed"
+    ar: "تقارير تقييم الثغرات؛ متابعة المعالجة؛ نشرات المورّدين التي تمت متابعتها"
+  "2-10":
+    en: "Penetration test scope, rules of engagement and report; tester qualifications"
+    ar: "نطاق اختبار الاختراق وقواعد التنفيذ والتقرير؛ مؤهلات الفاحصين"
+  "2-11":
+    en: "Log sources list; SIEM or OT monitoring dashboard; sample alerts and how they were handled"
+    ar: "قائمة مصادر السجلات؛ لوحة SIEM أو مراقبة التقنيات التشغيلية؛ عينة تنبيهات وكيف تم التعامل معها"
+  "2-12":
+    en: "OT incident response plan; contact list; exercise reports; lessons learned"
+    ar: "خطة الاستجابة لحوادث التقنيات التشغيلية؛ قائمة الاتصال؛ تقارير التمارين؛ الدروس المستفادة"
+  "2-13":
+    en: "Access lists for control rooms; visitor logs; CCTV coverage; locked cabinet checks"
+    ar: "قوائم الدخول لغرف التحكم؛ سجلات الزوار؛ تغطية كاميرات المراقبة؛ فحص قفل الخزائن"
+  "3-1":
+    en: "BCP and DR plans that include OT; BIA with RTO/RPO; recovery test and tabletop records"
+    ar: "خطط الاستمرارية والتعافي تتضمن التقنيات التشغيلية؛ تحليل الأثر مع RTO وRPO؛ سجلات اختبار الاستعادة وتمارين الطاولة"
+  "4-1":
+    en: "Security clauses in OT contracts; vendor assessments; vendor secure development evidence"
+    ar: "بنود الأمن في عقود التقنيات التشغيلية؛ تقييمات المورّدين؛ إثبات التطوير الآمن لدى المورّد"

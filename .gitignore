@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+# Your own filled assessments: keep them out of git (they describe your security gaps)
+my-*.xlsx
+*-filled.xlsx
+otcc-assessment-*.json

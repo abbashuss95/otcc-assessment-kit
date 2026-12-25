@@ -1,0 +1,12 @@
+{
+  "name": "otcc-assessment-kit-tests",
+  "private": true,
+  "description": "Only for testing kit/otcc-assessment.html in CI. Users of the kit never need Node.",
+  "license": "MIT",
+  "scripts": {
+    "test:web": "node tests/web/run_web.mjs kit/otcc-assessment.html examples/demo-water-utility.xlsx"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
