@@ -39,6 +39,14 @@ Everything stays on your computer. The page works offline and sends nothing anyw
 
 > Filled the Excel file and want the nice report? Open the HTML page and **import** your filled workbook.
 
+### See it in 30 seconds
+
+<p align="center">
+  <img src="docs/screenshots/walkthrough-en.gif" width="80%" alt="Animated walkthrough: choose a level, rate controls, open the gap report">
+</p>
+
+Choose the facility level → rate each control → open the gap report. ([Arabic version of this animation](docs/screenshots/walkthrough-ar.gif))
+
 <p align="center">
   <img src="docs/screenshots/report-en.png" width="49%" alt="Gap report in English">
   <img src="docs/screenshots/report-ar.png" width="49%" alt="تقرير الفجوات بالعربي">
@@ -58,6 +66,59 @@ NCA's **Operational Technology Cybersecurity Controls (OTCC)**. The first questi
 This kit is that spreadsheet, already built and checked: every control, filtered to your facility level, in Arabic
 and English, with examples of the evidence an assessor asks for, and a dashboard and gap list that fill
 themselves in.
+
+## How it works
+
+```mermaid
+flowchart TB
+    A([You]) --> B{Spreadsheet or browser?}
+    B -->|Excel, LibreOffice, Google Sheets| C["otcc-assessment.xlsx"]
+    B -->|Chrome, Edge, Safari, Firefox| D["otcc-assessment.html<br/>offline, nothing to install"]
+    C --> E["1 · Choose your facility level: 1, 2 or 3"]
+    D --> E
+    E --> F["2 · Rate each control:<br/>status, evidence, owner, target date"]
+    F --> G["3 · Dashboard and gap list<br/>fill in automatically"]
+    G --> H["4 · Gap report in Arabic or English<br/>print · PDF · CSV for Excel"]
+    H --> I[["Action plan for your team and your auditor"]]
+    C -. "import the filled workbook<br/>to get the printable report" .-> D
+```
+
+Which controls you see depends on your facility level. OTCC levels are cumulative: Level 1 (most critical) applies
+everything.
+
+```mermaid
+flowchart TB
+    O["OTCC-1:2022<br/>169 controls · 4 domains · 23 subdomains"]
+    O --> D1["1 Governance<br/>8 subdomains"]
+    O --> D2["2 Defense<br/>13 subdomains"]
+    O --> D3["3 Resilience<br/>1 subdomain"]
+    O --> D4["4 Third-party<br/>1 subdomain"]
+    subgraph L["Controls that apply to you"]
+      direction LR
+      L1["Level 1: 169<br/>(37 · 118 · 8 · 6)"]
+      L2["Level 2: 139<br/>(36 · 90 · 8 · 5)"]
+      L3["Level 3: 77<br/>(23 · 47 · 5 · 2)"]
+    end
+    O --> L
+```
+
+## Example results (demo data)
+
+The kit ships with a filled assessment of a fictional Level 2 water utility, so you can see real output without
+doing anything. Open [`examples/demo-gap-report-en.pdf`](examples/demo-gap-report-en.pdf) or
+[`-ar.pdf`](examples/demo-gap-report-ar.pdf), or click **Try with demo data** in the page.
+
+| Domain | Apply | Implemented | Partial | Not impl. | N/A | Not assessed | Gaps | Compliance |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 Governance | 36 | 16 | 11 | 6 | 1 | 2 | 17 | 61% |
+| 2 Defense | 90 | 25 | 32 | 23 | 4 | 6 | 55 | 48% |
+| 3 Resilience | 8 | 2 | 5 | 0 | 0 | 1 | 5 | 56% |
+| 4 Third-party | 5 | 3 | 0 | 2 | 0 | 0 | 2 | 60% |
+| **All** | **139** | **46** | **48** | **31** | **5** | **9** | **79** | **52%** |
+
+45 of the 79 gaps are **baseline** controls (required at every facility level), which the report suggests fixing
+first. These numbers come from the demo file and are checked by the tests, so they always match what the workbook
+and the page show.
 
 ## Who is it for?
 
@@ -85,7 +146,7 @@ themselves in.
 | **Start** | Organization, site, **facility level**, assessor, date. Instructions in both languages |
 | **Assessment** | One row per control. Yellow columns are yours: Status, Evidence, Owner, Target date, Notes. Rows that don't apply to your level turn grey |
 | **Dashboard** | Compliance % overall, by domain and by subdomain, with a chart. Nothing to type |
-| **Gaps** | Every Partially / Not implemented control, with owner and date. Fills itself in |
+| **Gaps** | Every Partially / Not implemented control, with owner, date and a *Baseline* flag. Fills itself in |
 | **Glossary** | OT, ICS, SIS, DMZ, facility level and other terms, in plain words |
 
 <p align="center">
@@ -100,6 +161,41 @@ The page on a phone, and the assessment screen:
   <img src="docs/screenshots/assess-en.png" width="74%" alt="Assessment screen">
 </p>
 
+## Step by step: your first real assessment
+
+1. **Get the files.** Download `otcc-assessment.xlsx` (or `otcc-assessment.html`) from the [`kit/`](kit) folder or
+   the latest [release](https://github.com/abbashuss95/otcc-assessment-kit/releases).
+2. **Find your facility level.** Ask your cybersecurity or risk team which OTCC level your site has (control 1-3-1-4).
+   Not decided yet? Use Level 1 and note it.
+3. **Fill the Start sheet:** organization, site, level, your name, today's date.
+4. **Book short sessions** with the OT engineer, network team, HSE, HR and procurement. Go subdomain by subdomain.
+5. **Rate each control** with the drop-down. The *Example evidence* column says what an auditor usually asks for.
+   No evidence? Use *Partially implemented*.
+6. **Write where the evidence is** (document number, folder, system) and give every gap an **owner** and a
+   **target date**.
+7. **Check the Dashboard** for compliance by domain, and the **Gaps** sheet for the action list. Filter
+   *Baseline = Yes* to see what to fix first.
+8. **Make the report:** open `otcc-assessment.html`, *Import*, pick your filled workbook, then *Gap report* →
+   *Print or save as PDF*.
+9. **Repeat each quarter** on the same file to show progress.
+
+More tips, in English and Arabic: [`docs/how-to-assess.md`](docs/how-to-assess.md).
+
+```mermaid
+sequenceDiagram
+    actor A as Assessor
+    participant X as Workbook / page
+    participant T as Site team
+    A->>X: Choose facility level
+    loop Each subdomain
+      A->>T: What do we have? Show me the evidence
+      T-->>A: Document, record, screenshot
+      A->>X: Status, evidence reference, owner, date
+    end
+    X-->>A: Dashboard, gap list, report
+    A->>T: Agreed action plan (owners + dates)
+```
+
 ## How the score works
 
 - A control **applies** when your facility level needs it. Level 1 applies all 169 controls, Level 2 applies 139,
@@ -107,6 +203,16 @@ The page on a phone, and the assessment screen:
 - **Compliance %** = (Implemented + ½ × Partially implemented) ÷ (controls that apply − Not applicable).
 - Controls you haven't rated yet count as 0, so the figure never looks better than your evidence.
 - A **gap** is a control that applies and is Partially implemented or Not implemented.
+- A **baseline** gap is a gap in a control that every facility level must apply. A good place to start.
+
+```mermaid
+flowchart LR
+    S{Status} -->|Implemented| P1[1 point]
+    S -->|Partially| P2[½ point + gap]
+    S -->|Not implemented| P3[0 points + gap]
+    S -->|Not applicable| P4[left out of the total]
+    S -->|empty| P5[0 points, shown as not assessed]
+```
 
 The workbook, the web page and the tests all use these same rules.
 
@@ -170,8 +276,19 @@ python tests/check_with_libreoffice.py   # recalculate every formula in LibreOff
 CI runs lint, the tests on Python 3.10 and 3.12, checks the built files are current, and recalculates the
 workbook in LibreOffice.
 
-Corrections to the Arabic text, the example evidence or the glossary are very welcome: edit the YAML in `data/`
-and run the build.
+Corrections to the Arabic text, the example evidence or the glossary are very welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+```mermaid
+flowchart LR
+    U["data/upstream/<br/>(from otcc-mapping)"] --> B[tools/build_kit.py]
+    A["data/arabic.yaml<br/>guidance.yaml<br/>glossary.yaml"] --> B
+    W["tools/web/<br/>template · css · js"] --> B
+    B --> K1[kit/otcc-assessment.xlsx]
+    B --> K2[kit/otcc-assessment.html]
+    B --> E[examples/demo-*]
+    K1 & K2 & E --> CI{{"CI: pytest · jsdom ·<br/>LibreOffice recalculation"}}
+```
 
 ---
 
@@ -200,6 +317,33 @@ and run the build.
 ٣. افتح **تقرير الفجوات** ثم **طباعة أو حفظ PDF**.
 
 كل شيء يبقى على جهازك، والصفحة تعمل بدون إنترنت. عبّأت ملف Excel؟ استورده في صفحة HTML لتحصل على التقرير.
+
+<p align="center"><img src="docs/screenshots/walkthrough-ar.gif" width="80%" alt="شرح متحرك بالعربي"></p>
+
+### مثال على النتائج (بيانات تجريبية)
+
+شركة مياه وهمية بالمستوى 2: نسبة الالتزام 52%، و79 فجوة منها 45 فجوة في ضوابط أساسية مطلوبة لكل المستويات.
+شوف التقرير جاهزاً في [`examples/demo-gap-report-ar.pdf`](examples/demo-gap-report-ar.pdf).
+
+### خطوات أول تقييم
+
+١. نزّل الملف من مجلد `kit` أو من صفحة الإصدارات (Releases).
+
+٢. اعرف مستوى منشأتك من فريق الأمن السيبراني أو المخاطر.
+
+٣. عبّئ ورقة Start: الجهة، الموقع، المستوى، اسمك، التاريخ.
+
+٤. اجلس مع مهندس أنظمة التحكم وفريق الشبكات والسلامة والموارد البشرية والمشتريات، مجالاً فرعياً بعد الآخر.
+
+٥. اختر حالة كل ضابط. عمود «أمثلة على الأدلة» يوضح ما يطلبه المدقق. بدون دليل؟ اختر «مطبق جزئياً».
+
+٦. اكتب مكان الدليل، وحدد لكل فجوة مسؤولاً وتاريخاً مستهدفاً.
+
+٧. راجع Dashboard وورقة Gaps، وصفِّ عمود «أساسي» على «نعم» لتبدأ بالأهم.
+
+٨. لإخراج التقرير: افتح صفحة HTML، استورد الملف، ثم «تقرير الفجوات» ← «طباعة أو حفظ PDF».
+
+٩. كرر التقييم كل ثلاثة أشهر على نفس الملف لتتابع التقدم.
 
 ### ماذا تحتوي
 

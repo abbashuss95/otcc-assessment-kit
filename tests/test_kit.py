@@ -66,7 +66,11 @@ def test_demo_dashboard_matches_scoring():
     assert d["K9"].value == pytest.approx(want.compliance)
     g = _values(ROOT / "examples/demo-water-utility.xlsx", "Gaps")
     listed = [g.cell(row=5 + k, column=2).value for k in range(169)]
-    assert [x for x in listed if x] == [r.id for r in ROWS if answers.get(r.id) in ("partial", "not_implemented")]
+    gap_ids = [r.id for r in ROWS if answers.get(r.id) in ("partial", "not_implemented")]
+    assert [x for x in listed if x] == gap_ids
+    baseline = [g.cell(row=5 + k, column=7).value for k in range(len(gap_ids))]
+    by_id = {r.id: r for r in ROWS}
+    assert baseline == [build_kit.YES if by_id[i].max_level == 3 else None for i in gap_ids]
 
 
 def test_blank_workbook_asks_for_level():
@@ -111,3 +115,22 @@ def test_demo_json_round_trip():
     for a in demo["answers"].values():
         if "target" in a:
             dt.date.fromisoformat(a["target"])
+
+
+def test_readme_example_results_match_demo():
+    """The README's demo table must match what the workbook and page compute."""
+    from kit_data import domains
+
+    answers = {k: v["status"] for k, v in build_kit.demo_answers(ROWS).items()}
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    by_dom = summarize(ROWS, 2, answers, key=lambda r: r.domain_id)
+    rows = {**{did: by_dom[did] for did, _, _ in domains(ROWS)}, "All": summarize(ROWS, 2, answers)[None]}
+    for key, s in rows.items():
+        cells = [s.applicable, s.implemented, s.partial, s.not_implemented, s.na, s.not_assessed, s.gaps]
+        want = " | ".join(str(c) for c in cells) + f" | {round(s.compliance * 100)}% |"
+        if key == "All":
+            want = " | ".join(f"**{c}**" for c in cells) + f" | **{round(s.compliance * 100)}%** |"
+        line = next(ln for ln in readme.splitlines() if ln.startswith(f"| {key} ") or ln.startswith(f"| **{key}**"))
+        assert line.endswith(want), (line, want)
+    baseline = sum(1 for r in ROWS if r.max_level == 3 and answers.get(r.id) in ("partial", "not_implemented"))
+    assert f"{baseline} of the {rows['All'].gaps} gaps are **baseline**" in readme

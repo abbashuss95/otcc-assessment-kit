@@ -1,0 +1,25 @@
+name: Something doesn't work / مشكلة
+description: The workbook or the HTML page doesn't behave as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't attach filled assessments; describe the problem instead. / لا ترفق ملف تقييم معبّأ."
+  - type: dropdown
+    id: which
+    attributes:
+      label: Which file? / أي ملف؟
+      options: [otcc-assessment.xlsx, otcc-assessment.html, both / الاثنين]
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App and version / البرنامج والإصدار
+      placeholder: "Excel 365 on Windows, Safari 18 on iPhone..."
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what did you expect, what happened? / ماذا فعلت وماذا توقعت وماذا حدث؟
+    validations:
+      required: true

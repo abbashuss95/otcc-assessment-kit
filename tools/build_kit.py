@@ -39,7 +39,7 @@ from kit_data import (  # noqa: E402
 )
 from scoring import is_gap, summarize  # noqa: E402
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 FIXED_DATE = dt.datetime(2026, 12, 25)  # file metadata date, fixed for reproducible builds
 YES, NO, CHOOSE = "Yes - نعم", "No - لا", "Choose level - اختر المستوى"
 GAP_LABEL = "Gap - فجوة"
@@ -460,6 +460,7 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
                      "تُعبّأ تلقائياً من ورقة Assessment، وحدّد المسؤول والتاريخ هناك.", F.subtitle)
     gcols = [("#", 5, None), ("ID / الرقم", 10, "id"), ("Control", 50, "title_en"), ("الضابط", 50, "title_ar"),
              ("Status / الحالة", 26, "status"), ("Required to level / حتى المستوى", 12, "maxlvl"),
+             ("Baseline: every level? / أساسي لكل المستويات؟", 14, "baseline"),
              ("Owner / المسؤول", 18, "owner"), ("Target date / التاريخ", 13, "target"),
              ("Evidence so far / الدليل الحالي", 30, "evidence"), ("Example evidence", 40, "ex_en"),
              ("أمثلة على الأدلة", 40, "ex_ar")]
@@ -475,6 +476,11 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
         gr = by_no.get(k)
         ws_g.write_formula(x, 0, f"=IF({k}<=MAX({gn}),{k},\"\")", F.center, k if gr else "")
         for j, (_, _, key) in enumerate(gcols[1:], start=1):
+            if key == "baseline":
+                mcol = xlsxwriter.utility.xl_col_to_name([g[2] for g in gcols].index("maxlvl"))
+                ws_g.write_formula(x, j, f'=IF($A{er}="","",IF({mcol}{er}=3,"{YES}",""))', F.center,
+                                   YES if gr and gr.max_level == 3 else "")
+                continue
             src = rng[key]
             idx = f"INDEX({src},MATCH($A{er},{gn},0))"
             fmt = F.date if key == "target" else (F.text_ar if key in ("title_ar", "ex_ar") else F.text)
@@ -497,6 +503,9 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
                     "ex_en": gr.evidence_en, "ex_ar": gr.evidence_ar,
                 }[key]
             ws_g.write_formula(x, j, formula, fmt, cached)
+    ws_g.autofilter(3, 0, 3 + n, len(gcols) - 1)
+    ws_g.write("A3", "Tip: filter 'Baseline' = Yes to see the gaps required at every facility level first. | "
+                     "نصيحة: صفِّ عمود «أساسي» على «نعم» لترى الفجوات المطلوبة لكل المستويات أولاً.", F.plain)
     ws_g.freeze_panes(4, 2)
     ws_g.protect("", {"autofilter": True, "format_columns": True, "format_rows": True, "sort": True})
 

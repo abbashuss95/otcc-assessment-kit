@@ -74,6 +74,8 @@ def test_html_tool(tmp_path):
     demo = {k: v["status"] for k, v in build_kit.demo_answers(ROWS).items()}
     assert out["demoJson"] == expected(2, demo)
     assert out["demoJsonGapRows"] == expected(2, demo)["gaps"]
+    assert out["demoBaselineGapRows"] == sum(
+        1 for r in ROWS if r.max_level == 3 and demo.get(r.id) in ("partial", "not_implemented"))
     assert out["xlsx"][0]["all"] == expected(2, demo)
     for item in out["xlsx"][1:]:
         assert item["setup"]["level"] == 3 and item["setup"]["organization"] == "Test Org"

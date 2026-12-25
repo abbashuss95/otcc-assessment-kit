@@ -1,0 +1,24 @@
+name: Wording correction / تصحيح صياغة
+description: A control summary, example evidence or glossary entry could be clearer (English or Arabic)
+labels: [wording]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't attach filled assessments. / لا ترفق ملف تقييم معبّأ."
+  - type: input
+    id: where
+    attributes:
+      label: Control ID or term / رقم الضابط أو المصطلح
+      placeholder: "2-4-1-9"
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: Current text / النص الحالي
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text / النص المقترح
+    validations:
+      required: true

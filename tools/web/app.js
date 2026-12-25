@@ -33,6 +33,8 @@
       parentNote: 'Main control: rate it after its subcontrols.', details: 'Evidence and notes', clear: 'Clear',
       evidence: 'Evidence or reference', owner: 'Owner', target: 'Target date', notes: 'Notes',
       exampleEvidence: 'Example evidence an assessor asks for', related: 'Related references',
+      baseline: 'Baseline', baselineOnly: 'Baseline gaps only',
+      baselineTip: '{n} of your {g} gaps are baseline controls, required at every facility level. Start with those.',
       reportTitle: 'Gap report', bothLangs: 'Show control names in both languages',
       print: 'Print or save as PDF', csv: 'Download Excel (CSV)', backup: 'Download backup (.json)',
       compliance: 'Compliance', gaps: 'Gaps', implemented: 'Implemented', notAssessed: 'Not assessed',
@@ -78,6 +80,8 @@
       parentNote: 'ضابط رئيسي: قيّمه بعد ضوابطه الفرعية.', details: 'الدليل والملاحظات', clear: 'مسح',
       evidence: 'الدليل أو المرجع', owner: 'المسؤول', target: 'التاريخ المستهدف', notes: 'ملاحظات',
       exampleEvidence: 'أمثلة على الأدلة التي يطلبها المقيّم', related: 'مراجع ذات علاقة',
+      baseline: 'أساسي', baselineOnly: 'الفجوات الأساسية فقط',
+      baselineTip: '{n} من الفجوات الـ{g} ضوابط أساسية مطلوبة لكل مستويات المنشآت. ابدأ بها.',
       reportTitle: 'تقرير الفجوات', bothLangs: 'عرض أسماء الضوابط باللغتين',
       print: 'طباعة أو حفظ PDF', csv: 'تنزيل لـ Excel ‏(CSV)', backup: 'تنزيل نسخة احتياطية (‎.json)',
       compliance: 'نسبة الالتزام', gaps: 'الفجوات', implemented: 'مطبق', notAssessed: 'لم يُقيّم',
@@ -105,7 +109,7 @@
 
   // ------------------------------------------------------------ state
   function fresh(lang) {
-    return { lang: lang || detectLang(), tab: 'setup', bothLangs: true,
+    return { lang: lang || detectLang(), tab: 'setup', bothLangs: true, baselineOnly: false,
       setup: { organization: '', site: '', level: null, assessor: '', date: '' }, answers: {} };
   }
   function detectLang() {
@@ -384,7 +388,9 @@
       el.innerHTML = '<div class="card notice">' + t('chooseLevelFirst') + '</div>';
       return;
     }
-    var r = compute(), s = state.setup, gaps = gapRows();
+    var r = compute(), s = state.setup, allGaps = gapRows();
+    var base = allGaps.filter(function (c) { return c.max === 3; });
+    var gaps = state.baselineOnly ? base : allGaps;
     var info = [[t('reportFor'), [s.organization, s.site].filter(Boolean).join(' · ')], [t('levelLabel'), s.level],
       [t('assessorLabel'), s.assessor], [t('dateLabel'), s.date]].filter(function (x) { return x[1]; })
       .map(function (x) { return '<div><span class="muted">' + esc(x[0]) + ':</span> <strong><bdi>' + esc(x[1]) + '</bdi></strong></div>'; }).join('');
@@ -398,12 +404,14 @@
       '<div class="kpis">' +
       kpi(pct(r.all.compliance), t('compliance')) + kpi(r.all.gaps, t('gaps')) +
       kpi(r.all.implemented + ' / ' + r.all.applicable, t('implemented')) + kpi(r.all.notAssessed, t('notAssessed')) + '</div>';
+    if (base.length) html += '<div class="notice ok">' + t('baselineTip', { n: base.length, g: allGaps.length }) + '</div>';
     if (r.all.notAssessed) html += '<div class="notice">' + t('notAssessedWarn', { n: r.all.notAssessed }) + '</div>';
     if (r.all.na) html += '<div class="notice">' + t('naWarn', { n: r.all.na }) + '</div>';
     html += '<div class="card"><h3>' + t('byDomain') + '</h3><div class="tablewrap"><table>' + sumHead(t('domain')) +
       D.domains.map(function (d) { return sumRow(d.id, name(d), r.dom[d.id], other(d)); }).join('') +
       '</table></div><p class="muted small">' + t('formula') + '</p></div>';
-    html += '<div class="card"><h3>' + t('gapList') + ' (' + gaps.length + ')</h3>';
+    html += '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + t('gapList') + ' (' + gaps.length + ')</h3>' +
+      '<label class="small report-actions"><input type="checkbox" id="baseOnly"' + (state.baselineOnly ? ' checked' : '') + '> ' + t('baselineOnly') + '</label></div>';
     if (!gaps.length) html += '<div class="empty">' + t('noGaps') + '</div>';
     else {
       html += '<div class="tablewrap"><table><tr><th>' + t('id') + '</th><th>' + t('control') + '</th><th>' + t('status') + '</th><th>' + t('owner') +
@@ -415,7 +423,7 @@
           lastSub = c.sub;
           html += '<tr><td colspan="6"><strong><span class="ltr">' + c.sub + '</span> · ' + esc(name(SUB[c.sub])) + '</strong></td></tr>';
         }
-        html += '<tr><td class="n">' + c.id + '</td><td>' + ctrlName(c) + '</td><td><span class="pill ' + a.status + '">' +
+        html += '<tr><td class="n">' + c.id + (c.max === 3 ? '<span class="second">' + t('baseline') + '</span>' : '') + '</td><td>' + ctrlName(c) + '</td><td><span class="pill ' + a.status + '">' +
           esc(statusName(a.status)) + '</span></td><td>' + esc(a.owner) + '</td><td class="n">' + esc(a.target) +
           '</td><td>' + esc(a.evidence) + '</td></tr>';
       });
@@ -429,6 +437,7 @@
     $('#csvBtn', el).addEventListener('click', downloadCsv);
     $('#backupBtn', el).addEventListener('click', downloadBackup);
     $('#both', el).addEventListener('change', function (e) { state.bothLangs = e.target.checked; save(); renderReport(); });
+    $('#baseOnly', el).addEventListener('change', function (e) { state.baselineOnly = e.target.checked; save(); renderReport(); });
     function kpi(v, l) { return '<div class="kpi"><div class="v"><span class="ltr">' + esc(v) + '</span></div><div class="l">' + esc(l) + '</div></div>'; }
   }
 

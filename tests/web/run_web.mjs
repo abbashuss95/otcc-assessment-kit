@@ -67,6 +67,8 @@ const demo = JSON.parse(fs.readFileSync(new URL('../../examples/demo-water-utili
 out.demoJsonLoaded = w.__otccLoad(demo);
 out.demoJson = summary(w.__otccCompute().all);
 out.demoJsonGapRows = w.document.querySelectorAll('#tab-report .pill').length;
+w.document.querySelector('#baseOnly').click();
+out.demoBaselineGapRows = w.document.querySelectorAll('#tab-report .pill').length;
 
 // --- filled Excel workbooks
 out.xlsx = [];
