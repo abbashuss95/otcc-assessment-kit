@@ -47,6 +47,7 @@ const q = d.querySelector('#q'); q.value = 'SR 5.1'; q.dispatchEvent(new w.Event
 out.ui.searchSR51 = d.querySelectorAll('#list .ctrl').length;
 d.querySelector('[data-tab=report]').click();
 out.ui.reportGapRows = d.querySelectorAll('#tab-report .pill').length;
+out.ui.baselineTipAtLevel3 = d.querySelectorAll('#tab-report .notice.ok').length;
 out.ui.reportText = d.querySelector('#tab-report h2').textContent;
 d.querySelector('#lang').click();
 out.ui.dirAfterToggle = d.documentElement.dir;

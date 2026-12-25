@@ -68,6 +68,7 @@ def test_html_tool(tmp_path):
     assert ui["setupHasLevels"] == 3 and ui["cardsAtLevel3"] == 77
     assert ui["afterClick"]["partial"] == 1 and ui["reportGapRows"] == 1
     assert ui["searchSR51"] > 0
+    assert ui["baselineTipAtLevel3"] == 0  # every Level 3 control is baseline, so no tip
     assert ui["csvLines"] == 78 and ui["csvFirstLine"].startswith("\ufeff")
     assert ui["savedOwner"] == "فريق الشبكات"
 

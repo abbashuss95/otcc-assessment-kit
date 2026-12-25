@@ -561,14 +561,15 @@ const DATA = {"version":"0.2.0","statuses":{"implemented":{"label":"Implemented 
       '<div class="kpis">' +
       kpi(pct(r.all.compliance), t('compliance')) + kpi(r.all.gaps, t('gaps')) +
       kpi(r.all.implemented + ' / ' + r.all.applicable, t('implemented')) + kpi(r.all.notAssessed, t('notAssessed')) + '</div>';
-    if (base.length) html += '<div class="notice ok">' + t('baselineTip', { n: base.length, g: allGaps.length }) + '</div>';
+    var showBase = base.length > 0 && base.length < allGaps.length; // at Level 3 every control is baseline
+    if (showBase) html += '<div class="notice ok">' + t('baselineTip', { n: base.length, g: allGaps.length }) + '</div>';
     if (r.all.notAssessed) html += '<div class="notice">' + t('notAssessedWarn', { n: r.all.notAssessed }) + '</div>';
     if (r.all.na) html += '<div class="notice">' + t('naWarn', { n: r.all.na }) + '</div>';
     html += '<div class="card"><h3>' + t('byDomain') + '</h3><div class="tablewrap"><table>' + sumHead(t('domain')) +
       D.domains.map(function (d) { return sumRow(d.id, name(d), r.dom[d.id], other(d)); }).join('') +
       '</table></div><p class="muted small">' + t('formula') + '</p></div>';
     html += '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + t('gapList') + ' (' + gaps.length + ')</h3>' +
-      '<label class="small report-actions"><input type="checkbox" id="baseOnly"' + (state.baselineOnly ? ' checked' : '') + '> ' + t('baselineOnly') + '</label></div>';
+      (showBase || state.baselineOnly ? '<label class="small report-actions"><input type="checkbox" id="baseOnly"' + (state.baselineOnly ? ' checked' : '') + '> ' + t('baselineOnly') + '</label>' : '') + '</div>';
     if (!gaps.length) html += '<div class="empty">' + t('noGaps') + '</div>';
     else {
       html += '<div class="tablewrap"><table><tr><th>' + t('id') + '</th><th>' + t('control') + '</th><th>' + t('status') + '</th><th>' + t('owner') +
@@ -594,7 +595,7 @@ const DATA = {"version":"0.2.0","statuses":{"implemented":{"label":"Implemented 
     $('#csvBtn', el).addEventListener('click', downloadCsv);
     $('#backupBtn', el).addEventListener('click', downloadBackup);
     $('#both', el).addEventListener('change', function (e) { state.bothLangs = e.target.checked; save(); renderReport(); });
-    $('#baseOnly', el).addEventListener('change', function (e) { state.baselineOnly = e.target.checked; save(); renderReport(); });
+    if ($('#baseOnly', el)) $('#baseOnly', el).addEventListener('change', function (e) { state.baselineOnly = e.target.checked; save(); renderReport(); });
     function kpi(v, l) { return '<div class="kpi"><div class="v"><span class="ltr">' + esc(v) + '</span></div><div class="l">' + esc(l) + '</div></div>'; }
   }
 
