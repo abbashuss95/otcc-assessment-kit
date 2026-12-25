@@ -115,7 +115,8 @@ class Formats:
         self.calc_center = f(bg_color="#F2F2F2", border=1, border_color="#D0D0D0", align="center")
         self.input = f(bg_color="#FFF2CC", border=1, border_color="#BF9000", text_wrap=True)
         self.input_date = f(bg_color="#FFF2CC", border=1, border_color="#BF9000", num_format="yyyy-mm-dd")
-        self.input_big = f(bg_color="#FFF2CC", border=1, border_color="#BF9000", bold=True, font_size=12)
+        self.input_big = f(bg_color="#FFF2CC", border=1, border_color="#BF9000", bold=True, font_size=14,
+                           align="center", valign="vcenter")
         self.center = f(align="center", border=1, border_color="#D0D0D0")
         self.num = f(align="center", border=1, border_color="#D0D0D0", num_format="0")
         self.pct = f(align="center", border=1, border_color="#D0D0D0", num_format="0%")
@@ -267,7 +268,7 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
     first, last = 2, n + 1  # Excel rows
     rng = {k: f"Assessment!${col(k)}${first}:${col(k)}${last}" for k, _, _ in COLS}
     ws_a.freeze_panes(1, 1)
-    ws_a.set_row(0, 45)
+    ws_a.set_row(0, 60)
     for ci, (key, header, width) in enumerate(COLS):
         ws_a.write(0, ci, header, F.header)
         ws_a.set_column(ci, ci, width, None, {"hidden": key in ("dom_key", "sub_key")})
@@ -456,7 +457,7 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
     # ---- Gaps
     ws_g.hide_gridlines(2)
     ws_g.write("A1", "Gaps to fix  |  الفجوات المطلوب معالجتها", F.title)
-    ws_g.write("A2", "Filled in automatically from the Assessment sheet. Set Owner and Target date there. | "
+    ws_g.merge_range("A2:K2", "Filled in automatically from the Assessment sheet. Set Owner and Target date there. | "
                      "تُعبّأ تلقائياً من ورقة Assessment، وحدّد المسؤول والتاريخ هناك.", F.subtitle)
     gcols = [("#", 5, None), ("ID / الرقم", 10, "id"), ("Control", 50, "title_en"), ("الضابط", 50, "title_ar"),
              ("Status / الحالة", 26, "status"), ("Required to level / حتى المستوى", 12, "maxlvl"),
@@ -464,7 +465,9 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
              ("Owner / المسؤول", 18, "owner"), ("Target date / التاريخ", 13, "target"),
              ("Evidence so far / الدليل الحالي", 30, "evidence"), ("Example evidence", 40, "ex_en"),
              ("أمثلة على الأدلة", 40, "ex_ar")]
-    ws_g.set_row(3, 30)
+    ws_g.set_row(1, 30)
+    ws_g.set_row(2, 30)
+    ws_g.set_row(3, 48)
     for j, (h, w, _) in enumerate(gcols):
         ws_g.write(3, j, h, F.header)
         ws_g.set_column(j, j, w)
@@ -504,7 +507,7 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
                 }[key]
             ws_g.write_formula(x, j, formula, fmt, cached)
     ws_g.autofilter(3, 0, 3 + n, len(gcols) - 1)
-    ws_g.write("A3", "Tip: filter 'Baseline' = Yes to see the gaps required at every facility level first. | "
+    ws_g.merge_range("A3:K3", "Tip: filter 'Baseline' = Yes to see the gaps required at every facility level first. | "
                      "نصيحة: صفِّ عمود «أساسي» على «نعم» لترى الفجوات المطلوبة لكل المستويات أولاً.", F.plain)
     ws_g.freeze_panes(4, 2)
     ws_g.protect("", {"autofilter": True, "format_columns": True, "format_rows": True, "sort": True})
