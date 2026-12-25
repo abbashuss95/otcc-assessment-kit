@@ -134,3 +134,19 @@ def test_readme_example_results_match_demo():
         assert line.endswith(want), (line, want)
     baseline = sum(1 for r in ROWS if r.max_level == 3 and answers.get(r.id) in ("partial", "not_implemented"))
     assert f"{baseline} of the {rows['All'].gaps} gaps are **baseline**" in readme
+
+
+def test_control_numbers_in_arabic_text_keep_their_order():
+    """After Arabic letters, "1-3-1-4" is shown reversed ("4-1-3-1") unless wrapped in
+    left-to-right marks (U+200E). Check every Arabic line we ship."""
+    files = [*(ROOT / "data").glob("*.yaml"), ROOT / "tools/web/app.js"]
+    files += [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]
+    bad = []
+    for path in files:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            for m in re.finditer(r"(?<![\d-])\d+(?:-\d+)+(?![\d-])", line):
+                before = line[: m.start()]
+                last_strong = re.findall(r"[A-Za-z\u0600-\u06FF\u200e]", before)
+                if last_strong and re.match(r"[\u0600-\u06FF]", last_strong[-1]):
+                    bad.append(f"{path.name}: {m.group()} in {line.strip()[:60]}")
+    assert not bad, bad

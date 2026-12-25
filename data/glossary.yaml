@@ -20,7 +20,7 @@ terms:
     ar: "مستوى المنشأة: تُصنّف كل منشأة إلى المستوى 1 أو 2 أو 3. المستوى 1 هو الأعلى حساسية ويطبّق أكثر الضوابط."
   - term: Main control / Subcontrol
     en: "A main control (e.g. 2-1-1) can have subcontrols (2-1-1-1, 2-1-1-2...) that spell out what it needs."
-    ar: "الضابط الرئيسي (مثل 2-1-1) قد تكون له ضوابط فرعية (2-1-1-1، 2-1-1-2...) توضّح ما يتطلبه."
+    ar: "الضابط الرئيسي (مثل ‎2-1-1‎) قد تكون له ضوابط فرعية (‎2-1-1-1‎، ‎2-1-1-2‎...) توضّح ما يتطلبه."
   - term: Gap
     en: "A control that applies to you but is only partially implemented or not implemented."
     ar: "الفجوة: ضابط ينطبق عليك لكنه مطبق جزئياً أو غير مطبق."
