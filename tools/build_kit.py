@@ -528,7 +528,7 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
     ]
     for i, (text, fmt) in enumerate(about):
         ws_ab.write(i, 0, text, fmt)
-        ws_ab.set_row(i, 30 if i > 0 else 22)
+        ws_ab.set_row(i, 30 if i > 0 else 21)  # heights in whole pixels (x0.75pt) build the same on every Python
 
     wb.close()
 
