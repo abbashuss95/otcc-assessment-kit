@@ -37,6 +37,9 @@ Pick the way you like to work. Both give the same results.
 
 Everything stays on your computer. The page works offline and sends nothing anywhere.
 
+> Once this repository is public and GitHub Pages is on, the same page also runs online, with nothing to download:
+> **https://abbashuss95.github.io/otcc-assessment-kit/** (your answers still stay in your own browser).
+
 > Filled the Excel file and want the nice report? Open the HTML page and **import** your filled workbook.
 
 ### See it in 30 seconds

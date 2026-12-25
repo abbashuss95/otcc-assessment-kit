@@ -1,0 +1,41 @@
+name: pages
+
+# Publishes the offline page and the workbook to GitHub Pages.
+# Runs only when the repository is public and Pages is set to "GitHub Actions"
+# (Settings > Pages > Source). While the repository is private it is skipped.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site/examples
+          cp kit/otcc-assessment.html _site/index.html
+          cp kit/otcc-assessment.xlsx _site/
+          cp examples/demo-water-utility.xlsx examples/demo-gap-report-en.pdf examples/demo-gap-report-ar.pdf _site/examples/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
