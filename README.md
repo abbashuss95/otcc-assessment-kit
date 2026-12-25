@@ -163,8 +163,7 @@ The page on a phone, and the assessment screen:
 
 ## Step by step: your first real assessment
 
-1. **Get the files.** Download `otcc-assessment.xlsx` (or `otcc-assessment.html`) from the [`kit/`](kit) folder or
-   the latest [release](https://github.com/abbashuss95/otcc-assessment-kit/releases).
+1. **Get the files.** Download `otcc-assessment.xlsx` (or `otcc-assessment.html`) from the [`kit/`](kit) folder.
 2. **Find your facility level.** Ask your cybersecurity or risk team which OTCC level your site has (control 1-3-1-4).
    Not decided yet? Use Level 1 and note it.
 3. **Fill the Start sheet:** organization, site, level, your name, today's date.
@@ -327,7 +326,7 @@ flowchart LR
 
 ### خطوات أول تقييم
 
-١. نزّل الملف من مجلد `kit` أو من صفحة الإصدارات (Releases).
+١. نزّل الملف من مجلد `kit`.
 
 ٢. اعرف مستوى منشأتك من فريق الأمن السيبراني أو المخاطر.
 
