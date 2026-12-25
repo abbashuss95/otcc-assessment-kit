@@ -263,6 +263,7 @@ python tools/build_kit.py          # rebuild kit/ and examples/
 python tools/build_kit.py --check  # fail if the committed files are out of date
 pytest -q                          # data, workbook and (with `npm ci`) the HTML page in jsdom
 python tests/check_with_libreoffice.py   # recalculate every formula in LibreOffice and compare
+python tests/print_check.py              # printed pages (workbooks, sample PDFs) keep a margin on every side
 ```
 
 | Path | Purpose |
@@ -275,8 +276,8 @@ python tests/check_with_libreoffice.py   # recalculate every formula in LibreOff
 | `tools/scoring.py` | The scoring rules, used to check the workbook and the page |
 | `tools/web/` | Source of the HTML page (template, CSS, JavaScript; no libraries) |
 
-CI runs lint, the tests on Python 3.10 and 3.12, checks the built files are current, and recalculates the
-workbook in LibreOffice.
+CI runs lint, the tests on Python 3.10 and 3.12, checks the built files are current, recalculates the
+workbook in LibreOffice, and prints the workbooks and sample reports to check that no text touches a page edge.
 
 Corrections to the Arabic text, the example evidence or the glossary are very welcome: see
 [CONTRIBUTING.md](CONTRIBUTING.md).

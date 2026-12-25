@@ -449,7 +449,7 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
     chart.set_y_axis({"reverse": True})
     chart.set_legend({"none": True})
     chart.set_size({"width": 620, "height": 260})
-    ws_d.insert_chart(f"B{sub_last + 3}", chart)
+    ws_d.insert_chart("N8", chart)  # beside the tables: visible on screen, outside the printed area
     ws_d.write(sub_last + 1, 0, "Compliance = (Implemented + 0.5 × Partial) ÷ (Applies − N/A). Not assessed "
                                 "counts as 0. | الالتزام = (مطبق + نصف الجزئي) ÷ (ينطبق − لا ينطبق).", F.plain)
     ws_d.protect("", {"autofilter": True, "format_columns": True, "format_rows": True})
@@ -541,6 +541,28 @@ def write_workbook(path: Path, rows: list[Row], start: dict, answers: dict[str, 
     for i, (text, fmt) in enumerate(about):
         ws_ab.write(i, 0, text, fmt)
         ws_ab.set_row(i, 30 if i > 0 else 21)  # heights in whole pixels (x0.75pt) build the same on every Python
+
+    # ---- Printing: A4, margins on every side, one page wide, page numbers
+    last_input = col("notes")  # status, evidence, owner, date, notes: the columns an auditor reads
+    print_setup = [
+        (ws_start, True, "A1:D30", None),  # one page
+        (ws_a, True, f"A1:{last_input}{last}", 0),
+        (ws_d, True, f"A1:L{sub_last + 1}", None),  # the tables and the formula note; the chart is for the screen
+        (ws_g, True, f"A1:{xlsxwriter.utility.xl_col_to_name([g[2] for g in gcols].index('evidence'))}{3 + n + 1}", 3),
+        (ws_gl, True, None, 2),
+        (ws_ab, True, "A1:A7", None),
+    ]
+    for ws, landscape, area, header_row in print_setup:
+        ws.set_paper(9)  # A4
+        if landscape:
+            ws.set_landscape()
+        ws.set_margins(left=0.5, right=0.5, top=0.6, bottom=0.6)
+        ws.fit_to_pages(1, 1 if ws is ws_start else 0)
+        ws.set_footer("&C&P / &N")
+        if area:
+            ws.print_area(area)
+        if header_row is not None:
+            ws.repeat_rows(header_row)
 
     wb.close()
 

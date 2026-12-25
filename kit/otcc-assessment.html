@@ -121,8 +121,16 @@ footer { text-align: center; padding: 20px; }
 dl.gloss dt { font-weight: 600; margin-top: 10px; }
 dl.gloss dd { margin: 2px 0 0; }
 .print-only { display: none; }
+@page { size: A4; margin: 14mm 12mm; }
 @media print {
-  body { background: #fff; color: #000; font-size: 11pt; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  /* tables must fit the paper: no hidden scroll areas, tighter cells */
+  .tablewrap { overflow: visible !important; }
+  table { font-size: 8.5pt; table-layout: auto; }
+  th, td { padding: 4px 3px; }
+  th { font-size: 8pt; }
+  .bar { min-width: 36px; }
+  .second { font-size: 8pt; }
   .no-print, .tabs, .top, footer, .report-actions { display: none !important; }
   .tab { display: none !important; }
   #tab-report { display: block !important; }

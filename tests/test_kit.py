@@ -150,3 +150,18 @@ def test_control_numbers_in_arabic_text_keep_their_order():
                 if last_strong and re.match(r"[\u0600-\u06FF]", last_strong[-1]):
                     bad.append(f"{path.name}: {m.group()} in {line.strip()[:60]}")
     assert not bad, bad
+
+
+def test_print_css_keeps_margins_and_fits_tables():
+    css = (ROOT / "tools/web/style.css").read_text(encoding="utf-8")
+    page = re.search(r"@page\s*\{([^}]*)\}", css)
+    assert page and re.search(r"margin:\s*\d+mm", page.group(1)), "printing needs page margins"
+    assert ".tablewrap { overflow: visible !important; }" in css, "tables must not be clipped when printed"
+
+
+@pytest.mark.skipif(not __import__("shutil").which("pdftotext"), reason="needs pdftotext")
+def test_sample_reports_keep_a_margin():
+    import print_check
+
+    bad = [b for pdf in sorted((ROOT / "examples").glob("*.pdf")) for b in print_check.too_close(pdf)]
+    assert not bad, bad[:5]

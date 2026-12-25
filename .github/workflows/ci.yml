@@ -40,11 +40,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install LibreOffice Calc
+      - name: Install LibreOffice Calc and pdftotext
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends libreoffice-calc-nogui
+          sudo apt-get install -y -q --no-install-recommends libreoffice-calc-nogui poppler-utils
       - name: Install
         run: pip install -r requirements-dev.txt
       - name: Workbook formulas match LibreOffice
         run: python tests/check_with_libreoffice.py
+      - name: Printed pages keep a margin (workbooks and sample reports)
+        run: python tests/print_check.py
